@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.web-ext-artifacts/
+# never commit signing keys
+.env
+.env.*
+*.pem

@@ -1,0 +1,70 @@
+{
+  "manifest_version": 3,
+  "name": "reMarkable Web Clipper",
+  "version": "0.1.0",
+  "description": "Clip articles, selections, screenshots and full pages to your reMarkable (Connect cloud) and to an Obsidian raw folder.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "{c91dc24a-461e-403f-b9b6-8e2aebb435ea}",
+      "strict_min_version": "128.0",
+      "data_collection_permissions": {
+        "required": [
+          "websiteContent"
+        ]
+      }
+    }
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "64": "icons/icon-64.png",
+    "96": "icons/icon-96.png",
+    "128": "icons/icon-128.png"
+  },
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "downloads",
+    "notifications",
+    "menus",
+    "tabs",
+    "alarms",
+    "nativeMessaging",
+    "unlimitedStorage"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "page": "background.html"
+  },
+  "action": {
+    "default_title": "Clip to reMarkable",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon.svg",
+      "32": "icons/icon.svg",
+      "64": "icons/icon.svg"
+    }
+  },
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+R"
+      },
+      "description": "Open the clipper"
+    },
+    "quick-clip": {
+      "suggested_key": {
+        "default": "Alt+Shift+K"
+      },
+      "description": "Clip the page (article) and send it with your defaults"
+    }
+  }
+}

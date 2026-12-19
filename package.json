@@ -1,0 +1,27 @@
+{
+  "name": "remarkable-web-clipper",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Firefox extension: clip web pages to reMarkable (Connect cloud) and to a local Obsidian raw folder.",
+  "type": "module",
+  "scripts": {
+    "vendor": "node scripts/vendor.mjs",
+    "test": "node --test test/*.test.js",
+    "lint": "web-ext lint --source-dir src",
+    "start": "web-ext run --source-dir src",
+    "build": "npm run vendor && web-ext build --source-dir src --artifacts-dir dist --overwrite-dest",
+    "build:helper": "node scripts/build-helper.mjs",
+    "test:helper": "cd helper && go test ./...",
+    "sign": "web-ext sign --source-dir src --artifacts-dir dist --channel unlisted"
+  },
+  "devDependencies": {
+    "@mozilla/readability": "^0.6.0",
+    "@resvg/resvg-js": "^2.6.2",
+    "jsdom": "^29.1.1",
+    "jspdf": "^4.2.1",
+    "jszip": "^3.10.1",
+    "turndown": "^7.2.0",
+    "web-ext": "^8.0.0"
+  },
+  "license": "MIT"
+}

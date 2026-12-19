@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../ui.css">
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1 id="title">…</h1>
+    <p id="url" class="muted"></p>
+  </header>
+
+  <p id="noPerm" class="warn" hidden>The extension needs access to websites. <a href="#" id="openOptions2">Open options to grant it</a></p>
+  <p id="notPaired" class="warn" hidden>Not paired with reMarkable yet. <a href="#" id="openOptions1">Open options</a></p>
+
+  <fieldset>
+    <legend>What to clip</legend>
+    <label><input type="radio" name="clipType" value="article" checked> Article</label>
+    <label><input type="radio" name="clipType" value="selection" id="selRadio"> Selection</label>
+    <label><input type="radio" name="clipType" value="visible"> Visible area</label>
+    <label><input type="radio" name="clipType" value="fullpage"> Full page</label>
+  </fieldset>
+
+  <fieldset>
+    <legend>Format</legend>
+    <select id="format">
+      <option value="auto">Auto</option>
+      <option value="epub">EPUB</option>
+      <option value="pdf">PDF</option>
+    </select>
+    <span id="formatHint" class="muted"></span>
+  </fieldset>
+
+  <fieldset>
+    <legend>Send to</legend>
+    <label><input type="checkbox" id="toRemarkable"> reMarkable</label>
+    <label><input type="checkbox" id="toLocal"> Obsidian raw folder</label>
+  </fieldset>
+
+  <div id="localExtras" hidden>
+    <label class="block">Tags <input type="text" id="tags" placeholder="research, ai"></label>
+    <label class="block">Note <textarea id="note" rows="2" placeholder="Why I saved this"></textarea></label>
+  </div>
+
+  <button id="send" class="primary">Send</button>
+  <p id="status" role="status" aria-live="polite"></p>
+  <footer><a href="#" id="openOptions">Options</a></footer>
+</main>
+<script type="module" src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>reMarkable Web Clipper – Options</title>
+<link rel="stylesheet" href="../ui.css">
+<link rel="stylesheet" href="options.css">
+</head>
+<body>
+<main>
+  <h1>reMarkable Web Clipper</h1>
+  <p id="permWarn" class="warn" hidden>The extension needs access to all websites to read pages, download images and reach reMarkable. <button id="grant">Grant access</button></p>
+
+  <section>
+    <h2>reMarkable account</h2>
+    <p id="pairState"></p>
+    <div id="pairForm">
+      <ol>
+        <li>Open <a href="https://my.remarkable.com/device/browser/connect" target="_blank" rel="noopener">my.remarkable.com → Pair a browser</a> and sign in.</li>
+        <li>Copy the 8-letter one-time code and paste it here.</li>
+      </ol>
+      <label class="block">One-time code <input id="code" type="text" maxlength="8" autocomplete="off" spellcheck="false" placeholder="abcdefgh"></label>
+      <button id="pair" class="primary">Pair</button>
+    </div>
+    <div id="pairedActions" hidden>
+      <button id="test">Test connection</button>
+      <button id="unpair">Unpair</button>
+    </div>
+    <p id="cloudStatus" role="status" aria-live="polite"></p>
+    <p class="muted small">Clips appear in <b>My files</b> on the tablet. reMarkable's upload no longer lets apps choose a folder. This uses reMarkable's unofficial cloud API, which can change without notice.</p>
+  </section>
+
+  <section>
+    <h2>Destinations</h2>
+    <label><input type="checkbox" data-key="sendToRemarkable"> Send to reMarkable</label>
+    <label><input type="checkbox" data-key="saveLocal"> Save to my Obsidian raw folder</label>
+    <p class="muted small">These are the defaults; the popup can change them for one clip.</p>
+  </section>
+
+  <section>
+    <h2>Format</h2>
+    <label class="block">Document format
+      <select data-key="format">
+        <option value="auto">Auto: EPUB for articles and selections, PDF for screenshots</option>
+        <option value="epub">Always EPUB (screenshots are still PDF)</option>
+        <option value="pdf">Always PDF</option>
+      </select>
+    </label>
+    <label class="block">PDF page size
+      <select data-key="pageSize">
+        <option value="remarkable">reMarkable screen</option>
+        <option value="a4">A4</option>
+      </select>
+    </label>
+  </section>
+
+  <section>
+    <h2>Saving to Obsidian / your computer</h2>
+    <fieldset class="methods">
+      <legend>Save method</legend>
+      <label><input type="radio" name="localMethod" data-key="localMethod" value="obsidian"> <b>Obsidian plugin</b>: Obsidian saves the files into your vault (needs the "Local REST API" community plugin; Obsidian must be open)</label>
+      <label><input type="radio" name="localMethod" data-key="localMethod" value="helper"> <b>Helper program</b>: saves into any folder, even with Obsidian closed (needs rmclip-helper installed on this computer)</label>
+      <label><input type="radio" name="localMethod" data-key="localMethod" value="downloads"> <b>Downloads folder</b>: nothing to install; saves inside Downloads only</label>
+    </fieldset>
+
+    <div class="method" data-method="obsidian">
+      <ol class="small">
+        <li>In Obsidian: Settings → Community plugins → Browse → install and enable <b>Local REST API</b>.</li>
+        <li>Copy the API key from Settings → Local REST API and paste it below.</li>
+        <li>Using the default HTTPS address? Open it once in a Firefox tab (<a id="obsidianOpen" href="#" target="_blank" rel="noopener">open</a>) and accept the certificate warning, so Firefox trusts it.</li>
+      </ol>
+      <label class="block">Server address <input type="text" data-key="obsidianUrl" spellcheck="false" placeholder="https://127.0.0.1:27124"></label>
+      <label class="block">API key <input type="password" id="obsidianKey" autocomplete="off" spellcheck="false"></label>
+      <label class="block">Folder in your vault <input type="text" data-key="obsidianFolder" placeholder="raw"></label>
+      <label class="block">If Obsidian is closed
+        <select data-key="obsidianWhenClosed">
+          <option value="queue">Keep the clip and save it when Obsidian is open</option>
+          <option value="downloads">Save it to the Downloads folder instead</option>
+        </select>
+      </label>
+      <button id="testObsidian">Test connection</button>
+      <span id="queueInfo" class="small"></span> <button id="flushQueue" hidden>Save now</button>
+      <p id="obsidianStatus" class="small" role="status" aria-live="polite"></p>
+    </div>
+
+    <div class="method" data-method="helper">
+      <p class="small">Install the helper once on each computer (see the README): <code>rmclip-helper install --allow "&lt;folder&gt;"</code>. It only writes inside the folders you allow there.</p>
+      <label class="block">Save clips to (full path) <input type="text" data-key="helperFolder" spellcheck="false" id="helperFolder"></label>
+      <button id="testHelper">Test helper</button>
+      <p id="helperStatus" class="small" role="status" aria-live="polite"></p>
+    </div>
+
+    <div class="method" data-method="downloads">
+      <label class="block">Folder inside Downloads
+        <input type="text" data-key="localFolder" placeholder="raw">
+      </label>
+      <p class="muted small">Clips are saved to <code id="folderPreview">Downloads/raw/&lt;date&gt; &lt;time&gt; &lt;title&gt;/</code>. Firefox only lets extensions save inside Downloads; to save somewhere else, link this folder to your vault (Windows: <code>mklink /J</code>, macOS: <code>ln -s</code>; see the README).</p>
+    </div>
+
+    <label class="fallback"><input type="checkbox" data-key="localFallback"> If the plugin or helper fails, save to the Downloads folder (<code id="fallbackPreview">Downloads/raw</code>) instead</label>
+
+    <fieldset>
+      <legend>Files to save</legend>
+      <label><input type="checkbox" data-key="saveMarkdown"> clip.md (Markdown with properties)</label>
+      <label><input type="checkbox" data-key="saveImages"> images/</label>
+      <label><input type="checkbox" data-key="saveSourceHtml"> source.html (raw page) <span class="small muted">— off by default: on sites you're logged in to it can contain private data</span></label>
+      <label><input type="checkbox" data-key="saveDocumentCopy"> Copy of the EPUB/PDF</label>
+    </fieldset>
+  </section>
+
+  <section>
+    <h2>Clip options</h2>
+    <label><input type="checkbox" data-key="includeImages"> Include images in the reMarkable document</label>
+    <label><input type="checkbox" data-key="sourceFooter"> Add the source URL at the end</label>
+    <label class="block">Title prefix <input type="text" data-key="titlePrefix" placeholder="e.g. Clip – "></label>
+  </section>
+
+  <section>
+    <h2>Keyboard shortcuts</h2>
+    <p class="small muted">Click a box and press the keys you want, for example Ctrl + Shift + K. Press Esc to cancel.</p>
+    <div class="shortcut" data-command="quick-clip">
+      <span class="what">Clip the page and send it<br><span class="small muted">The article, with your default settings. No popup.</span></span>
+      <input type="text" readonly class="keys" aria-label="Shortcut to clip the page">
+      <button class="default">Default</button> <button class="clear">Remove</button>
+    </div>
+    <div class="shortcut" data-command="_execute_action">
+      <span class="what">Open the clipper<br><span class="small muted">Opens the popup so you can choose what to send.</span></span>
+      <input type="text" readonly class="keys" aria-label="Shortcut to open the clipper">
+      <button class="default">Default</button> <button class="clear">Remove</button>
+    </div>
+    <p id="shortcutStatus" class="small" role="status" aria-live="polite"></p>
+    <button id="reset">Reset options to defaults</button>
+  </section>
+
+  <p id="saved" class="ok small" role="status" aria-live="polite"></p>
+</main>
+<script type="module" src="options.js"></script>
+</body>
+</html>

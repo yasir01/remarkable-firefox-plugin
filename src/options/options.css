@@ -1,0 +1,20 @@
+main { max-width: 640px; margin: 24px auto; padding: 0 16px 48px; }
+h1 { font-size: 22px; }
+h2 { font-size: 15px; margin: 0 0 8px; }
+section { border-top: 1px solid var(--line); padding: 16px 0; }
+section > label:not(.block) { display: block; margin: 4px 0; }
+fieldset { border: 0; padding: 0; margin: 8px 0 0; }
+fieldset label { display: block; margin: 3px 0; }
+legend { font-weight: 600; padding: 0; }
+.small { font-size: 12px; }
+#code { max-width: 160px; font-family: monospace; letter-spacing: 2px; }
+#pairedActions button { margin-right: 8px; }
+ol { padding-left: 20px; }
+.methods label { margin: 6px 0; }
+.method { margin: 10px 0 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px; }
+.method[hidden] { display: none; }
+.fallback { display: block; margin: 6px 0 12px; }
+#helperFolder { font-family: monospace; }
+.shortcut { display: grid; grid-template-columns: 1fr 170px auto auto; gap: 8px; align-items: center; margin: 8px 0; }
+.shortcut .keys { font: 600 13px/1 system-ui, sans-serif; text-align: center; padding: 7px 6px; border: 1px solid var(--line); border-radius: 6px; background: transparent; color: inherit; cursor: pointer; }
+.shortcut .keys.recording { border-color: #3d7bfd; box-shadow: 0 0 0 2px color-mix(in srgb, #3d7bfd 35%, transparent); }
