@@ -90,7 +90,7 @@ The API key gives full access to your vault, so treat it like a password. The ex
 - It writes only inside the **allowed folders** you give it when you install it. The extension chooses a folder, but the helper refuses anything outside the allowed ones, including `..` tricks and links that point elsewhere.
 - It never overwrites a file.
 
-**Get the program:** use the file for your system from `dist/helper/`, or build it yourself with Go 1.22+ (`npm run build:helper`, or `go build` in `helper/`):
+**Get the program:** download the file for your system from the [latest release](https://github.com/yasir01/remarkable-firefox-plugin/releases/latest) (check it against `SHA256SUMS.txt`), or build it yourself with Go 1.22+ (`npm run build:helper`, or `go build` in `helper/`):
 
 | System | File |
 | --- | --- |
